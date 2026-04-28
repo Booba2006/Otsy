@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OtsY — Tbilisi Cuisine</title>
+  <meta name="description" content="OtsY is Tbilisi's most celebrated restaurant. Authentic Tbilisi cuisine with exquisite seasonal flavours at 20 Ioane Shavteli Street. Open daily 13:30–23:00." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8d5a3;
+      --gold-dark: #9a7a45;
+      --black: #080808;
+      --dark: #0f0f0f;
+      --dark-2: #161616;
+      --dark-3: #1e1e1e;
+      --text-muted: rgba(255,255,255,0.45);
+      --text-soft: rgba(255,255,255,0.7);
+      --white: #f5f0e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed; width: 10px; height: 10px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, opacity 0.3s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed; width: 36px; height: 36px;
+      border: 1px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.25s ease, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 28px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s, padding 0.4s, backdrop-filter 0.5s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(20px);
+      padding: 18px 60px;
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-dark);
+      object-fit: cover;
+      background: #fff;
+      transition: transform 0.4s;
+    }
+    .nav-logo:hover img { transform: rotate(15deg) scale(1.05); }
+    .nav-logo-text {
+      display: flex; flex-direction: column; line-height: 1.2;
+    }
+    .nav-logo-text span:first-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 500; letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .nav-logo-text span:last-child {
+      font-size: 0.58rem; letter-spacing: 0.28em;
+      color: var(--text-muted); text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-soft);
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      position: relative; padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.4s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-reserve {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 26px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-reserve:hover {
+      background: var(--gold); color: var(--black);
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+      z-index: 1100;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold); transition: all 0.35s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      position: fixed; inset: 0; top: 0;
+      background: rgba(8,8,8,0.97); backdrop-filter: blur(20px);
+      z-index: 1050;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 36px; padding: 40px 24px;
+      opacity: 0; pointer-events: none;
+      transform: translateY(-20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; transform: none; }
+    .mobile-menu a {
+      text-decoration: none; color: var(--text-soft);
+      font-size: 1.4rem; letter-spacing: 0.2em; text-transform: uppercase;
+      font-family: 'Cormorant Garamond', serif;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .mobile-logo {
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 1.5px solid var(--gold-dark); object-fit: cover; background: #fff;
+      margin-bottom: 8px;
+    }
+    .mobile-menu .mobile-reserve {
+      margin-top: 16px;
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: 14px 36px; font-size: 0.72rem; letter-spacing: 0.22em;
+      font-family: 'Montserrat', sans-serif; text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('interior.png');
+      background-size: cover; background-position: center;
+      transform: scale(1.07);
+      transition: transform 8s ease;
+      filter: brightness(0.32);
+    }
+    #hero:hover .hero-bg { transform: scale(1.04); }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(8,8,8,0.35) 0%,
+        rgba(8,8,8,0.12) 40%,
+        rgba(8,8,8,0.6) 100%);
+    }
+
+    .hero-content {
+      position: relative; text-align: center; padding: 0 24px;
+      animation: fadeUp 1.4s ease both 0.3s;
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: inline-block;
+      width: 40px; height: 1px; background: var(--gold-dark);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 300; line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--gold); font-weight: 300;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 300; font-style: italic;
+      color: var(--text-soft); letter-spacing: 0.06em;
+      margin-bottom: 50px;
+    }
+    .hero-cta-group {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--black);
+      padding: 15px 38px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light); transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(201,169,110,0.3);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      padding: 15px 38px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.3); cursor: pointer; text-decoration: none;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold); color: var(--gold); transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      color: var(--text-muted); font-size: 0.6rem; letter-spacing: 0.3em;
+      text-transform: uppercase;
+      animation: fadeIn 2s ease both 1.6s;
+    }
+    .scroll-line {
+      width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold-dark), transparent);
+      animation: scrollAnim 2s ease infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 20px; padding: 0 60px;
+    }
+    .divider-line { flex: 1; height: 1px; background: rgba(201,169,110,0.2); }
+    .divider-icon {
+      color: var(--gold); font-size: 1.2rem; opacity: 0.7;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 110px 60px; }
+    .section-eyebrow {
+      font-size: 0.62rem; letter-spacing: 0.38em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 18px; text-align: center;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300; letter-spacing: 0.03em;
+      text-align: center; line-height: 1.15;
+      color: var(--white);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--dark);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      padding: 110px 80px;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 580px; object-fit: cover;
+      filter: brightness(0.85) saturate(0.9);
+    }
+    .about-img-year {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--gold); color: var(--black);
+      padding: 22px 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 500; line-height: 1;
+    }
+    .about-img-year span { display: block; font-size: 0.65rem; font-family: 'Montserrat', sans-serif; letter-spacing: 0.2em; font-weight: 400; margin-top: 4px; }
+    .about-text .section-eyebrow { text-align: left; }
+    .about-text .section-title { text-align: left; margin-bottom: 30px; }
+    .about-text p {
+      font-size: 0.92rem; line-height: 1.95;
+      color: var(--text-soft); margin-bottom: 22px;
+    }
+    .about-stats {
+      display: flex; gap: 40px; margin-top: 40px;
+      border-top: 1px solid rgba(201,169,110,0.15);
+      padding-top: 36px;
+    }
+    .stat {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; color: var(--gold); font-weight: 400;
+    }
+    .stat-label {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      color: var(--text-muted); text-transform: uppercase;
+    }
+
+    /* ── SIGNATURE DISH ── */
+    #signature {
+      background: var(--black);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    #signature::before {
+      content: 'MENU';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(8rem, 20vw, 18rem);
+      color: rgba(201,169,110,0.03);
+      white-space: nowrap; pointer-events: none;
+      letter-spacing: 0.2em;
+    }
+    .signature-intro { max-width: 640px; margin: 0 auto 70px; }
+    .signature-intro p {
+      font-size: 0.9rem; line-height: 1.9; color: var(--text-soft);
+      margin-top: 22px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px; max-width: 1200px; margin: 0 auto;
+    }
+    .menu-card {
+      position: relative; overflow: hidden;
+      cursor: pointer;
+    }
+    .menu-card img {
+      width: 100%; height: 420px; object-fit: cover;
+      transition: transform 0.7s ease, filter 0.5s;
+      filter: brightness(0.7) saturate(0.85);
+      display: block;
+    }
+    .menu-card:hover img {
+      transform: scale(1.08); filter: brightness(0.5);
+    }
+    .menu-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, transparent 55%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 32px;
+      transition: background 0.5s;
+    }
+    .menu-card:hover .menu-card-overlay {
+      background: rgba(8,8,8,0.65);
+    }
+    .menu-card-label {
+      font-size: 0.6rem; letter-spacing: 0.3em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+      transform: translateY(8px); opacity: 0;
+      transition: transform 0.4s 0.1s, opacity 0.4s 0.1s;
+    }
+    .menu-card:hover .menu-card-label { transform: translateY(0); opacity: 1; }
+    .menu-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; color: var(--white); font-weight: 400;
+      line-height: 1.2;
+    }
+    .menu-card-desc {
+      font-size: 0.78rem; color: var(--text-soft);
+      line-height: 1.7; margin-top: 10px;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, margin 0.4s;
+    }
+    .menu-card:hover .menu-card-desc { max-height: 80px; margin-top: 12px; }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      background: var(--dark);
+      position: relative;
+    }
+    .experience-inner {
+      max-width: 1200px; margin: 0 auto;
+    }
+    .experience-header { text-align: center; margin-bottom: 70px; }
+    .experience-header p {
+      max-width: 560px; margin: 22px auto 0;
+      font-size: 0.9rem; line-height: 1.9; color: var(--text-soft);
+    }
+    .experience-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+    .exp-img-main {
+      grid-row: span 2;
+    }
+    .exp-img-main img, .exp-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; filter: brightness(0.8) saturate(0.85);
+      transition: filter 0.5s, transform 0.5s;
+    }
+    .exp-img-main { height: 580px; overflow: hidden; }
+    .exp-img { height: 287px; overflow: hidden; }
+    .exp-img-main:hover img, .exp-img:hover img {
+      filter: brightness(0.95) saturate(1); transform: scale(1.04);
+    }
+
+    .experience-features {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; margin-top: 3px;
+    }
+    .feature-box {
+      background: var(--dark-2);
+      padding: 42px 36px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .feature-box:hover {
+      border-bottom-color: var(--gold);
+      background: var(--dark-3);
+    }
+    .feature-icon {
+      font-size: 1.6rem; margin-bottom: 18px; display: block;
+    }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; color: var(--white); margin-bottom: 12px;
+    }
+    .feature-desc {
+      font-size: 0.8rem; color: var(--text-muted); line-height: 1.8;
+    }
+
+    /* ── WINE ── */
+    #wine {
+      background: var(--black);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; align-items: stretch;
+      padding: 0;
+    }
+    .wine-img {
+      position: relative; overflow: hidden; min-height: 600px;
+    }
+    .wine-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.65) saturate(0.8);
+      transition: transform 6s ease, filter 0.5s;
+    }
+    #wine:hover .wine-img img { transform: scale(1.04); filter: brightness(0.72); }
+    .wine-content {
+      background: var(--dark-2);
+      padding: 100px 80px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .wine-content p {
+      font-size: 0.92rem; color: var(--text-soft);
+      line-height: 1.95; margin: 22px 0 36px;
+    }
+    .wine-list {
+      list-style: none; display: flex; flex-direction: column; gap: 16px;
+      margin-bottom: 40px;
+    }
+    .wine-list li {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.8rem; color: var(--text-soft); letter-spacing: 0.08em;
+    }
+    .wine-list li::before {
+      content: '—'; color: var(--gold); flex-shrink: 0;
+    }
+
+    /* ── QUOTE ── */
+    #quote-section {
+      background: url('hero_dish.png') center/cover no-repeat fixed;
+      position: relative;
+      padding: 160px 60px;
+      text-align: center;
+    }
+    #quote-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(8,8,8,0.82);
+    }
+    .quote-inner { position: relative; max-width: 800px; margin: 0 auto; }
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem; color: var(--gold); line-height: 0.6;
+      display: block; margin-bottom: 30px; opacity: 0.35;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-style: italic; font-weight: 300;
+      color: var(--white); line-height: 1.5;
+      margin-bottom: 30px;
+    }
+    .quote-author {
+      font-size: 0.65rem; letter-spacing: 0.32em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    /* ── VISIT ── */
+    #visit {
+      background: var(--dark);
+      padding: 110px 80px;
+    }
+    .visit-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .visit-text .section-eyebrow { text-align: left; }
+    .visit-text .section-title { text-align: left; margin-bottom: 40px; }
+    .info-block {
+      margin-bottom: 36px;
+    }
+    .info-label {
+      font-size: 0.6rem; letter-spacing: 0.32em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 10px; display: block;
+    }
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; color: var(--white); line-height: 1.5;
+    }
+    .info-value a {
+      color: inherit; text-decoration: none;
+      transition: color 0.3s;
+    }
+    .info-value a:hover { color: var(--gold); }
+
+    .map-wrap {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(201,169,110,0.15);
+    }
+    .map-wrap iframe {
+      width: 100%; height: 440px; border: none; display: block;
+      filter: grayscale(1) invert(0.92) brightness(0.82);
+      transition: filter 0.5s;
+    }
+    .map-wrap:hover iframe { filter: grayscale(0.2) brightness(0.9); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(201,169,110,0.12);
+      padding: 60px 80px 40px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 50px;
+    }
+    .footer-logo-col {
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .footer-logo-img {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 1px solid var(--gold-dark);
+      object-fit: cover;
+    }
+    .footer-logo-col h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 400;
+      color: var(--gold); letter-spacing: 0.1em;
+    }
+    .footer-logo-col p {
+      font-size: 0.78rem; line-height: 1.8;
+      color: var(--text-muted);
+    }
+    .footer-col h4 {
+      font-size: 0.62rem; letter-spacing: 0.3em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a {
+      font-size: 0.82rem; color: var(--text-muted); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-col address {
+      font-style: normal; font-size: 0.82rem;
+      color: var(--text-muted); line-height: 1.9;
+    }
+    .footer-col address a {
+      color: var(--gold); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col address a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em;
+    }
+    .footer-bottom span { color: var(--gold-dark); }
+
+    /* ── CONTACT MODAL ── */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+      z-index: 2000; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.4s;
+    }
+    .modal-backdrop.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--dark-2); border: 1px solid rgba(201,169,110,0.2);
+      padding: 56px 52px; max-width: 480px; width: 92%;
+      transform: translateY(30px) scale(0.97);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); position: relative;
+      text-align: center;
+    }
+    .modal-backdrop.active .modal { transform: none; }
+    .modal-close {
+      position: absolute; top: 22px; right: 26px;
+      background: none; border: none; color: var(--text-muted);
+      font-size: 1.4rem; cursor: pointer; transition: color 0.3s;
+    }
+    .modal-close:hover { color: var(--gold); }
+    .modal-eyebrow { font-size: 0.6rem; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--white); margin-bottom: 30px; }
+    .contact-phone-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--gold); color: var(--black);
+      padding: 18px 36px; text-decoration: none;
+      font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+      letter-spacing: 0.08em; transition: background 0.3s, transform 0.2s;
+      margin-bottom: 22px;
+    }
+    .contact-phone-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .contact-hours { font-size: 0.8rem; color: var(--text-muted); line-height: 2; margin-bottom: 8px; }
+    .contact-addr { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+    .contact-divider { width: 40px; height: 1px; background: var(--gold-dark); margin: 20px auto; }
+    /* ── LANG SWITCHER ── */
+    .lang-switch { display: flex; gap: 4px; align-items: center; margin-right: 18px; }
+    .lang-btn { background: none; border: 1px solid transparent; color: var(--muted); padding: 5px 10px; font-family: 'Montserrat', sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+    .lang-btn:hover { color: var(--gold); }
+    .lang-btn.active { border-color: rgba(201,169,110,0.4); color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scrollAnim {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 22px; }
+      nav.scrolled { padding: 14px 22px; }
+      .nav-links { display: none; }
+      .lang-switch { display: none; }
+      .nav-reserve { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 80px 22px; }
+      #about { grid-template-columns: 1fr; gap: 44px; padding: 80px 22px; }
+      .about-img-wrap img { height: 320px; }
+      .about-img-year { right: 0; bottom: -10px; font-size: 2rem; padding: 16px 20px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card img { height: 300px; }
+      .menu-card-desc { max-height: 80px; margin-top: 12px; opacity: 1; }
+      .menu-card-label { transform: none; opacity: 1; }
+      #wine { grid-template-columns: 1fr; }
+      .wine-img { min-height: 300px; }
+      .wine-content { padding: 56px 22px; }
+      .visit-inner { grid-template-columns: 1fr; gap: 44px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      footer { padding: 50px 22px 32px; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .exp-img-main { height: 280px; }
+      .exp-img { height: 200px; }
+      .experience-features { grid-template-columns: 1fr; }
+      .modal { padding: 36px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      #visit { padding: 80px 22px; }
+      #quote-section { padding: 100px 22px; background-attachment: scroll; }
+      .hero-title { font-size: clamp(3rem, 15vw, 5rem); }
+      .hero-eyebrow { font-size: 0.58rem; }
+      .about-stats { flex-wrap: wrap; gap: 24px; }
+      .divider { padding: 36px 22px; }
+    }
+    @media (max-width: 480px) {
+      nav { padding: 16px 18px; }
+      .nav-logo img { width: 42px; height: 42px; }
+      .nav-logo-text span:first-child { font-size: 1rem; }
+      .hero-cta-group { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 280px; text-align: center; }
+      .feature-box { padding: 32px 22px; }
+      .map-wrap iframe { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <p class="modal-eyebrow" data-i18n="modal-ey">Reservations</p>
+    <h2 class="modal-title" data-i18n="modal-ttl">Call Us to<br><em style="font-style:italic;color:var(--gold)">Reserve Your Table</em></h2>
+    <a href="tel:+995500502020" class="contact-phone-btn">📞 +995 500 502 020</a>
+    <div class="contact-divider"></div>
+    <p class="contact-hours" data-i18n="modal-hours">Open Every Day · 13:30 — 23:00</p>
+    <p class="contact-addr">20 Ioane Shavteli Street, Tbilisi</p>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <img src="logo/logo.jpg" alt="OtsY logo" class="mobile-logo" />
+  <a href="#about" onclick="closeMobile()">Our Story</a>
+  <a href="#signature" onclick="closeMobile()">Menu</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#wine" onclick="closeMobile()">Wine</a>
+  <a href="#visit" onclick="closeMobile()">Visit</a>
+  <a href="#" class="mobile-reserve open-modal" onclick="closeMobile()">Reserve a Table</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <img src="logo/logo.jpg" alt="OtsY logo" id="navLogoImg" />
+    <div class="nav-logo-text">
+      <span>OtsY</span>
+      <span data-i18n="nav-tagline">Tbilisi Cuisine</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav-story">Our Story</a></li>
+    <li><a href="#signature" data-i18n="nav-menu">Menu</a></li>
+    <li><a href="#experience" data-i18n="nav-exp">Experience</a></li>
+    <li><a href="#wine" data-i18n="nav-wine">Wine</a></li>
+    <li><a href="#visit" data-i18n="nav-visit">Visit</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="lEN" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="lKA" onclick="setLang('ka')">KA</button>
+      <button class="lang-btn" id="lRU" onclick="setLang('ru')">RU</button>
+    </div>
+    <a href="#" class="nav-reserve" id="navReserveBtn" data-i18n="nav-reserve">Reserve</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">20 Ioane Shavteli Street · Tbilisi</p>
+    <h1 class="hero-title">Ots<em>Y</em></h1>
+    <p class="hero-subtitle" data-i18n="hero-sub">Where Georgian soul meets fine dining artistry</p>
+    <div class="hero-cta-group">
+      <a href="#" class="btn-primary open-modal" id="heroReserveBtn" data-i18n="btn-reserve">Reserve a Table</a>
+      <a href="#signature" class="btn-secondary" data-i18n="btn-menu">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" style="padding:48px 80px;">
+  <div class="divider-line"></div>
+  <span class="divider-icon">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img src="interior.png" alt="Restaurant interior" />
+    <div class="about-img-year">
+      OtsY<span>Tbilisi</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <p class="section-eyebrow reveal">Our Story</p>
+    <h2 class="section-title reveal">Where Every Meal<br>Becomes a <em>Memory</em></h2>
+    <p class="reveal reveal-delay-1">
+      Nestled in the historic heart of Tbilisi's Abanotubani district,
+      OtsY is more than a restaurant — it is a sanctuary of flavour,
+      a celebration of Georgia's extraordinary culinary heritage reinterpreted
+      through a contemporary fine dining lens.
+    </p>
+    <p class="reveal reveal-delay-2">
+      Our chefs draw from centuries of tradition, pairing bold, sun-ripened 
+      ingredients with delicate technique to craft dishes that surprise 
+      and seduce in equal measure. Each plate is composed as a painting — 
+      vivid, intentional, fleeting, and unforgettable.
+    </p>
+    <div class="about-stats reveal reveal-delay-3">
+      <div class="stat">
+        <span class="stat-num">7+</span>
+        <span class="stat-label">Years of Excellence</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">40+</span>
+        <span class="stat-label">Seasonal Dishes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Fine Wines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE MENU -->
+<section id="signature">
+  <div class="signature-intro">
+    <p class="section-eyebrow reveal">Signature Menu</p>
+    <h2 class="section-title reveal">A Journey Through<br><em>Extraordinary Flavour</em></h2>
+    <p class="reveal reveal-delay-1">
+      Our kitchen uses only the finest seasonal produce — from the mountain 
+      valleys of Kakheti to the Black Sea coast — crafting dishes that feel 
+      effortless yet carry remarkable depth.
+    </p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <img src="dish1.png" alt="Starter — Pomegranate & Walnut" loading="lazy" />
+      <div class="menu-card-overlay">
+        <span class="menu-card-label">Starters</span>
+        <h3 class="menu-card-name">Pomegranate<br>& Walnut</h3>
+        <p class="menu-card-desc">Seared tenderloin with pomegranate reduction, walnut brittle and edible marigold — a nod to classic Satsivi reimagined.</p>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <img src="dish2.png" alt="Main — Slow Lamb" loading="lazy" />
+      <div class="menu-card-overlay">
+        <span class="menu-card-label">Main Course</span>
+        <h3 class="menu-card-name">Slow-Roasted<br>Lamb</h3>
+        <p class="menu-card-desc">36-hour braised Tushetian lamb, wild herb jus, saffron polenta and tkemali reduction — rich, tender, unforgettable.</p>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <img src="dish3.png" alt="Dessert — Honey Cake" loading="lazy" />
+      <div class="menu-card-overlay">
+        <span class="menu-card-label">Desserts</span>
+        <h3 class="menu-card-name">Honey Cake<br>Deconstructed</h3>
+        <p class="menu-card-desc">Mountain honey mousse, burnt caramel tuile and edible gold — Georgia's beloved Medovik elevated to haute cuisine.</p>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:54px;" class="reveal">
+    <a href="#" class="btn-secondary open-modal">Reserve & Experience the Full Menu</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="experience-inner">
+    <div class="experience-header">
+      <p class="section-eyebrow reveal">The Experience</p>
+      <h2 class="section-title reveal">Beyond the Plate,<br><em>An Atmosphere</em></h2>
+      <p class="reveal reveal-delay-1">OtsY is designed to engage every sense — from the candlelit stone walls to the hand-curated soundscape that shifts with the evening.</p>
+    </div>
+    <div class="experience-grid reveal">
+      <div class="exp-img-main">
+        <img src="interior.png" alt="Restaurant evening ambiance" loading="lazy" />
+      </div>
+      <div class="exp-img">
+        <img src="hero_dish.png" alt="Chef's signature plate" loading="lazy" />
+      </div>
+      <div class="exp-img">
+        <img src="dish2.png" alt="Fine dining presentation" loading="lazy" />
+      </div>
+    </div>
+    <div class="experience-features">
+      <div class="feature-box reveal">
+        <span class="feature-icon">🕯</span>
+        <h3 class="feature-title">Intimate Ambiance</h3>
+        <p class="feature-desc">Candlelit stone-walled rooms and curated music create an atmosphere of quiet sophistication — perfect for every occasion.</p>
+      </div>
+      <div class="feature-box reveal reveal-delay-1">
+        <span class="feature-icon">🍽</span>
+        <h3 class="feature-title">Seasonal Tasting Menu</h3>
+        <p class="feature-desc">Our 7-course tasting menu evolves with the seasons, allowing the finest local ingredients to shine in signature preparations.</p>
+      </div>
+      <div class="feature-box reveal reveal-delay-2">
+        <span class="feature-icon">🥂</span>
+        <h3 class="feature-title">Sommelier Service</h3>
+        <p class="feature-desc">Our resident sommelier pairs each course with wines from Georgia's exceptional natural wine heritage and beyond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINE -->
+<section id="wine">
+  <div class="wine-img">
+    <img src="wine.png" alt="Georgian wine cellar" loading="lazy" />
+  </div>
+  <div class="wine-content">
+    <p class="section-eyebrow reveal">Wine Cellar</p>
+    <h2 class="section-title reveal" style="text-align:left;">Georgia's Finest<br><em>Liquid History</em></h2>
+    <p class="reveal reveal-delay-1">
+      Georgia is the cradle of wine — a tradition spanning 8,000 years. 
+      Our cellar celebrates this legacy with over 200 labels, 
+      from amber Rkatsiteli aged in Qvevri clay vessels to rare Saperavi 
+      single-vineyard bottlings from Kakheti's most celebrated estates.
+    </p>
+    <ul class="wine-list reveal reveal-delay-2">
+      <li>Rkatsiteli — Amber, oxidative, ancient-style qvevri</li>
+      <li>Saperavi — Bold, structured, dark fruit & spice</li>
+      <li>Mtsvane — Aromatic, floral, mineral-driven whites</li>
+      <li>Chinuri — Sparkling natural wine from Kartli</li>
+    </ul>
+    <a href="#" class="btn-primary open-modal reveal reveal-delay-3">Book a Wine Pairing Dinner</a>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote-section">
+  <div class="quote-inner reveal">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">Food here is not merely consumed — it is felt, remembered, whispered about long after the last candlelight fades.</p>
+    <span class="quote-author">— The Table at OtsY · Tbilisi</span>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="visit-inner">
+    <div class="visit-text">
+      <p class="section-eyebrow reveal">Find Us</p>
+      <h2 class="section-title reveal">Come, Dine<br><em>With Us</em></h2>
+      <div class="info-block reveal reveal-delay-1">
+        <span class="info-label">Address</span>
+        <p class="info-value">
+          <a href="https://www.google.com/maps/dir/41.7824768,44.7578112/%E1%83%9D%E1%83%AA%E1%83%98,+20+%E1%83%98%E1%83%9D%E1%83%90%E1%83%9C%E1%83%94+%E1%83%A8%E1%83%90%E1%83%95%E1%83%97%E1%83%94%E1%83%9A%E1%83%98%E1%83%A1+%E1%83%A5%E1%83%A3%E1%83%A9%E1%83%90,+%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98+0105/@41.6956273,44.8061225,95m/data=!3m1!1e3!4m9!4m8!1m1!4e1!1m5!1m1!1s0x40440d1ed589b3b9:0x703bbff764b6dba6!2m2!1d44.8064695!2d41.6955638?entry=ttu&g_ep=EgoyMDI2MDQyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+            20 Ioane Shavteli Street<br>Tbilisi, Georgia 0105
+          </a>
+        </p>
+      </div>
+      <div class="info-block reveal reveal-delay-1">
+        <span class="info-label">Hours</span>
+        <p class="info-value">Every Day — 13:30 to 23:00</p>
+      </div>
+      <div class="info-block reveal reveal-delay-2">
+        <span class="info-label">Reservations</span>
+        <p class="info-value"><a href="tel:+995500502020">+995 500 502 020</a></p>
+      </div>
+      <div class="reveal reveal-delay-3" style="margin-top:36px;">
+        <a href="#" class="btn-primary open-modal">Reserve a Table</a>
+      </div>
+    </div>
+    <div class="map-wrap reveal reveal-delay-2">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d474.0!2d44.8064695!3d41.6955638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d1ed589b3b9%3A0x703bbff764b6dba6!2z4YOd4YOu4YOY!5e1!3m2!1sen!2sge!4v1714210000000"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Shavteli 20 location on Google Maps">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo-col">
+      <img src="logo/logo.jpg" alt="OtsY logo" class="footer-logo-img" style="background:#fff;" />
+      <h3>OtsY · Tbilisi Cuisine</h3>
+      <p>A celebrated dining destination in the heart of old Tbilisi, where Georgian heritage meets contemporary culinary artistry.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#signature">Menu</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#wine">Wine Cellar</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        20 Ioane Shavteli Street<br>
+        Tbilisi, Georgia 0105<br><br>
+        <a href="tel:+995500502020">+995 500 502 020</a><br><br>
+        Open Daily<br>13:30 — 23:00
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 OtsY · Tbilisi Cuisine. All rights reserved.</p>
+    <p>Crafted with <span>✦</span> in Tbilisi</p>
+  </div>
+</footer>
+
+<script>
+  // ── Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animateCursor() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) * 0.13;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  })();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '58px'; ring.style.height = '58px'; ring.style.opacity = '0.9'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6'; });
+  });
+
+  // ── Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Modal
+  const backdrop = document.getElementById('modalBackdrop');
+  const modalClose = document.getElementById('modalClose');
+  function openModal() { backdrop.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal() { backdrop.classList.remove('active'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.open-modal, #navReserveBtn').forEach(btn => {
+    btn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+  });
+  modalClose.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Parallax hero
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const bg = document.getElementById('heroBg');
+    if (bg) bg.style.transform = `scale(1.07) translateY(${y * 0.25}px)`;
+  }, { passive: true });
+
+  // ── TRANSLATIONS ──────────────────────────────────────────
+  const T = {
+    en: {
+      'nav-tagline':'Fine Dining · Tbilisi','nav-story':'Our Story','nav-menu':'Menu',
+      'nav-exp':'Experience','nav-wine':'Wine','nav-visit':'Visit','nav-reserve':'Reserve',
+      'hero-sub':'Where Georgian soul meets fine dining artistry',
+      'btn-reserve':'Reserve a Table','btn-menu':'Explore Menu',
+      'modal-ey':'Reservations','modal-ttl':'Call Us to Reserve Your Table',
+      'modal-hours':'Open Every Day · 13:30 — 23:00',
+      'about-ey':'Our Story','about-ttl':'Where Every Meal Becomes a',
+      'about-ttl-em':'Memory',
+      'about-p1':'Nestled in the historic heart of Tbilisi\'s Abanotubani district, Shavteli 20 is more than a restaurant — it is a sanctuary of flavour, a celebration of Georgia\'s extraordinary culinary heritage reinterpreted through a contemporary fine dining lens.',
+      'about-p2':'Our chefs draw from centuries of tradition, pairing bold, sun-ripened ingredients with delicate technique to craft dishes that surprise and seduce in equal measure. Each plate is composed as a painting — vivid, intentional, fleeting, and unforgettable.',
+      'stat-years':'Years of Excellence','stat-dishes':'Seasonal Dishes','stat-wines':'Fine Wines',
+      'sig-ey':'Signature Menu','sig-ttl':'A Journey Through','sig-ttl-em':'Extraordinary Flavour',
+      'sig-p':'Our kitchen uses only the finest seasonal produce — from the mountain valleys of Kakheti to the Black Sea coast — crafting dishes that feel effortless yet carry remarkable depth.',
+      'sig-btn':'Reserve & Experience the Full Menu',
+      'exp-ey':'The Experience','exp-ttl':'Beyond the Plate,','exp-ttl-em':'An Atmosphere',
+      'exp-p':'Shavteli 20 is designed to engage every sense — from the candlelit stone walls to the hand-curated soundscape that shifts with the evening.',
+      'feat1-ttl':'Intimate Ambiance','feat1-desc':'Candlelit stone-walled rooms and curated music create an atmosphere of quiet sophistication — perfect for every occasion.',
+      'feat2-ttl':'Seasonal Tasting Menu','feat2-desc':'Our 7-course tasting menu evolves with the seasons, allowing the finest local ingredients to shine in signature preparations.',
+      'feat3-ttl':'Sommelier Service','feat3-desc':'Our resident sommelier pairs each course with wines from Georgia\'s exceptional natural wine heritage and beyond.',
+      'wine-ey':'Wine Cellar','wine-ttl':'Georgia\'s Finest','wine-ttl-em':'Liquid History',
+      'wine-p':'Georgia is the cradle of wine — a tradition spanning 8,000 years. Our cellar celebrates this legacy with over 200 labels, from amber Rkatsiteli aged in Qvevri clay vessels to rare Saperavi single-vineyard bottlings from Kakheti\'s most celebrated estates.',
+      'wine-btn':'Book a Wine Pairing Dinner',
+      'quote-text':'Food here is not merely consumed — it is felt, remembered, whispered about long after the last candlelight fades.',
+      'visit-ey':'Find Us','visit-ttl':'Come, Dine','visit-ttl-em':'With Us',
+      'visit-addr-lbl':'Address','visit-hours-lbl':'Hours','visit-phone-lbl':'Reservations',
+      'visit-hours-val':'Every Day — 13:30 to 23:00','visit-btn':'Reserve a Table',
+      'footer-desc':'A fine dining destination in the heart of old Tbilisi, where Georgian heritage meets contemporary culinary artistry.',
+      'footer-nav-lbl':'Navigate','footer-contact-lbl':'Contact',
+      'footer-open':'Open Daily','footer-copy':'© 2024 Shavteli 20 · Fine Dining Tbilisi. All rights reserved.'
+    },
+    ka: {
+      'nav-tagline':'ფაინ დაინინგ · თბილისი','nav-story':'ჩვენ შესახებ','nav-menu':'მენიუ',
+      'nav-exp':'გამოცდილება','nav-wine':'ღვინო','nav-visit':'ნახვა','nav-reserve':'ჯავშანი',
+      'hero-sub':'სადაც ქართული სულისკვეთება შეხვდება fine dining ოსტატობას',
+      'btn-reserve':'მაგიდის ჯავშანი','btn-menu':'მენიუს ნახვა',
+      'modal-ey':'ჯავშანი','modal-ttl':'დაგვიკავშირდით ჯავშნისთვის',
+      'modal-hours':'ყოველ დღე · 13:30 — 23:00',
+      'about-ey':'ჩვენ შესახებ','about-ttl':'სადაც ყოველი ვახშამი ხდება',
+      'about-ttl-em':'მოგონება',
+      'about-p1':'თბილისის ისტორიულ ცენტრში, აბანოთუბანში მოქცეული, შავთელი 20 მხოლოდ რესტორანი კი არ არის — ეს არის გემოთა თავშესაფარი, საქართველოს კულინარიული მემკვიდრეობის თანამედროვე ინტერპრეტაცია.',
+      'about-p2':'ჩვენი შეფ-მზარეულები საუკუნეების ტრადიციას ეყრდნობიან, ათავსებენ რა სქელ, ბუნებრივ ინგრედიენტებს ნაზ ტექნიკასთან. ყოველი თეფში — ნახატივით — ნათელი, განზრახული, წამიერი და დაუვიწყარი.',
+      'stat-years':'წელი სრულყოფილების','stat-dishes':'სეზონური კერძი','stat-wines':'ელიტური ღვინო',
+      'sig-ey':'სიგნატურ მენიუ','sig-ttl':'მოგზაურობა','sig-ttl-em':'განსაკუთრებული გემოებით',
+      'sig-p':'ჩვენი სამზარეულო იყენებს მხოლოდ საუკეთესო სეზონურ პროდუქტებს — კახეთის მთის ველებიდან შავი ზღვის სანაპირომდე — ქმნის კერძებს, სადაც სიმარტივე და სიღრმე ერთდება.',
+      'sig-btn':'ჯავშანი სრული მენიუსთვის',
+      'exp-ey':'გამოცდილება','exp-ttl':'თეფშს მიღმა,','exp-ttl-em':'ატმოსფერო',
+      'exp-p':'შავთელი 20 შექმნილია ყველა გრძნობის ჩასართველად — სანთლებით განათებული ქვის კედლებიდან ხელით შერჩეულ სამუსიკო სივრცემდე.',
+      'feat1-ttl':'ინტიმური ატმოსფერო','feat1-desc':'სანთლებით განათებული ქვის ოთახები და კურირებული მუსიკა ქმნის წყნარი დახვეწილობის ატმოსფეროს.',
+      'feat2-ttl':'სეზონური დეგუსტაცია','feat2-desc':'ჩვენი 7-კურსიანი დეგუსტაციის მენიუ იცვლება სეზონის მიხედვით — ადგილობრივი ინგრედიენტების საუკეთესო გამოხატვა.',
+      'feat3-ttl':'სომელიეს სერვისი','feat3-desc':'ჩვენი სომელიე ყოველ კურსს ათავსებს ქართული ბუნებრივი ღვინოების საუკეთესო ნიმუშებთან.',
+      'wine-ey':'ღვინის მარანი','wine-ttl':'საქართველოს სიმდიდრე','wine-ttl-em':'თხევადი ისტორია',
+      'wine-p':'საქართველო ღვინის აკვანია — 8 000 წლის ტრადიცია. ჩვენი მარანი 200-ზე მეტ ლეიბლს მოიცავს — ქვევრის ამბერ რქაწიკელიდან კახეთის საფერავის განსაკუთრებულ ბოთლებამდე.',
+      'wine-btn':'ღვინის დეგუსტაციის ვახშამი',
+      'quote-text':'აქ საჭმელი მხოლოდ შეჭმული კი არ არის — იგი განიცდება, ხსოვნაში რჩება, ყველა ბოლო სანთლის ჩაქრობის შემდეგაც ჩურჩულებენ მასზე.',
+      'visit-ey':'გვენახულეთ','visit-ttl':'მოდი, ვახშმობ','visit-ttl-em':'ჩვენთან',
+      'visit-addr-lbl':'მისამართი','visit-hours-lbl':'სამუშაო საათები','visit-phone-lbl':'ჯავშანი',
+      'visit-hours-val':'ყოველ დღე — 13:30-დან 23:00-მდე','visit-btn':'მაგიდის ჯავშანი',
+      'footer-desc':'Fine dining დანიშნულება ძველი თბილისის გულში, სადაც ქართული მემკვიდრეობა თანამედროვე კულინარიულ ხელოვნებას ხვდება.',
+      'footer-nav-lbl':'ნავიგაცია','footer-contact-lbl':'კონტაქტი',
+      'footer-open':'ყოველ დღე ღია','footer-copy':'© 2024 შავთელი 20 · ფაინ დაინინგ თბილისი. ყველა უფლება დაცულია.'
+    },
+    ru: {
+      'nav-tagline':'Высокая кухня · Тбилиси','nav-story':'О нас','nav-menu':'Меню',
+      'nav-exp':'Опыт','nav-wine':'Вино','nav-visit':'Адрес','nav-reserve':'Бронь',
+      'hero-sub':'Где грузинская душа встречается с искусством высокой кухни',
+      'btn-reserve':'Забронировать стол','btn-menu':'Смотреть меню',
+      'modal-ey':'Бронирование','modal-ttl':'Позвоните нам для бронирования',
+      'modal-hours':'Открыто ежедневно · 13:30 — 23:00',
+      'about-ey':'О нас','about-ttl':'Где каждый ужин становится','about-ttl-em':'воспоминанием',
+      'about-p1':'В историческом центре Тбилиси, в районе Абанотубани, Shavteli 20 — это не просто ресторан, это святилище вкуса, где кулинарное наследие Грузии переосмысляется через призму высокой кухни.',
+      'about-p2':'Наши шеф-повара черпают вдохновение из столетий традиций, соединяя яркие натуральные ингредиенты с тонкой техникой. Каждое блюдо — как картина: живое, намеренное и незабываемое.',
+      'stat-years':'Лет совершенства','stat-dishes':'Сезонных блюд','stat-wines':'Сортов вина',
+      'sig-ey':'Авторское меню','sig-ttl':'Путешествие через','sig-ttl-em':'необыкновенный вкус',
+      'sig-p':'Наша кухня использует только лучшие сезонные продукты — от горных долин Кахетии до побережья Чёрного моря — создавая блюда глубокого и изысканного вкуса.',
+      'sig-btn':'Забронировать и изучить меню',
+      'exp-ey':'Опыт','exp-ttl':'За пределами тарелки,','exp-ttl-em':'Атмосфера',
+      'exp-p':'Shavteli 20 создан, чтобы задействовать все чувства — от каменных стен при свечах до тщательно подобранного звукового пространства.',
+      'feat1-ttl':'Интимная атмосфера','feat1-desc':'Залы с каменными стенами при свечах и изысканная музыка создают атмосферу тихой утончённости для любого повода.',
+      'feat2-ttl':'Сезонное дегустационное меню','feat2-desc':'Наше дегустационное меню из 7 блюд меняется с сезоном, позволяя лучшим местным ингредиентам раскрыться в авторских блюдах.',
+      'feat3-ttl':'Сервис сомелье','feat3-desc':'Наш резидент-сомелье сочетает каждое блюдо с лучшими натуральными винами Грузии и мира.',
+      'wine-ey':'Винный погреб','wine-ttl':'Лучшее из Грузии','wine-ttl-em':'Жидкая история',
+      'wine-p':'Грузия — колыбель вина с традицией 8 000 лет. Наш погреб включает более 200 этикеток — от янтарного Ркацители в квеври до редкого Саперави из лучших виноградников Кахетии.',
+      'wine-btn':'Забронировать ужин с винным спариванием',
+      'quote-text':'Еда здесь не просто потребляется — она прочувствована, запомнена, о ней шепчутся ещё долго после угасания последней свечи.',
+      'visit-ey':'Найдите нас','visit-ttl':'Приходите,','visit-ttl-em':'поужинайте с нами',
+      'visit-addr-lbl':'Адрес','visit-hours-lbl':'Часы работы','visit-phone-lbl':'Бронирование',
+      'visit-hours-val':'Ежедневно — с 13:30 до 23:00','visit-btn':'Забронировать стол',
+      'footer-desc':'Ресторан высокой кухни в самом сердце старого Тбилиси, где грузинское наследие встречается с современным кулинарным искусством.',
+      'footer-nav-lbl':'Навигация','footer-contact-lbl':'Контакты',
+      'footer-open':'Открыто ежедневно','footer-copy':'© 2024 Shavteli 20 · Высокая кухня Тбилиси. Все права защищены.'
+    }
+  };
+
+  // ── Hamburger mobile menu
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMobile() {
+    hamburgerBtn.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  let currentLang = 'en';
+  function setLang(lang) {
+    currentLang = lang;
+    ['EN','KA','RU'].forEach(l => document.getElementById('l'+l).classList.remove('active'));
+    document.getElementById('l'+lang.toUpperCase()).classList.add('active');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (T[lang][k] !== undefined) el.textContent = T[lang][k];
+    });
+    // handle split titles with -em
+    const splits = [
+      ['about-ttl','about-ttl-em','.about-text .section-title'],
+      ['sig-ttl','sig-ttl-em','.signature-intro .section-title'],
+      ['exp-ttl','exp-ttl-em','.experience-header .section-title'],
+      ['wine-ttl','wine-ttl-em','.wine-content .section-title'],
+      ['visit-ttl','visit-ttl-em','.visit-text .section-title'],
+    ];
+    splits.forEach(([k,kem,sel])=>{
+      const el = document.querySelector(sel);
+      if(el && T[lang][k] && T[lang][kem]){
+        el.innerHTML = T[lang][k]+'<br><em>'+T[lang][kem]+'</em>';
+      }
+    });
+    document.documentElement.lang = lang;
+  }
+</script>
+</body>
+</html>
